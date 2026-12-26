@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -121,15 +120,7 @@ export function OpportunityTable({
     <Card className="gap-4">
       <CardHeader className="gap-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <CardTitle className="text-[15px] font-semibold">
-              Gói thầu AI ưu tiên
-            </CardTitle>
-            <CardDescription className="mt-1 text-[12.5px]">
-              Xếp hạng theo Fit Score – tổng hợp mức đáp ứng điều kiện, độ phù hợp lĩnh vực,
-              năng lực tài chính và thời gian chuẩn bị.
-            </CardDescription>
-          </div>
+          <CardTitle className="text-[15px] font-semibold">Gói thầu AI ưu tiên</CardTitle>
           <span className="font-mono text-[11.5px] text-muted-foreground tabular">
             {rows.length}/{ranked.length} gói
           </span>

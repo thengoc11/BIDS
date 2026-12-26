@@ -3,7 +3,6 @@ import { ArrowUpRight }
 from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionLabel } from "@/components/shared/ui-bits";
-import { DEMO_NOW_ISO, fmtDate } from "@/lib/format";
 import type { PortfolioStats } from "@/lib/portfolio";
 
 export function AdvisoryStrip({ stats }: { stats: PortfolioStats }) {
@@ -26,14 +25,11 @@ export function AdvisoryStrip({ stats }: { stats: PortfolioStats }) {
       <div className="relative grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <div className="min-w-0">
           <SectionLabel className="text-white/50">
-            Đánh giá danh mục · {fmtDate(DEMO_NOW_ISO)} · {stats.analyzedCount} gói đã phân tích
+            Đánh giá danh mục · {stats.analyzedCount} gói đã phân tích
           </SectionLabel>
-          <h2 className="mt-2.5 max-w-3xl text-[21px] leading-snug font-semibold tracking-tight text-balance text-white sm:text-[23px]">
+          <h2 className="mt-2 max-w-3xl text-[20px] leading-snug font-semibold tracking-tight text-balance text-white sm:text-[22px]">
             {stats.headline}
           </h2>
-          <p className="mt-2 max-w-3xl text-[13.5px] leading-relaxed text-pretty text-white/65">
-            {stats.headlineDetail}
-          </p>
 
           <dl className="mt-5 flex flex-wrap items-stretch gap-x-0 gap-y-3">
             {ledger.map((item, index) => (
@@ -46,7 +42,7 @@ export function AdvisoryStrip({ stats }: { stats: PortfolioStats }) {
                 }
                 title={item.hint}
               >
-                <dt className="font-mono text-[10px] tracking-[0.14em] text-white/50 uppercase">
+                <dt className="text-[11px] font-medium tracking-[0.06em] text-white/50 uppercase">
                   {item.label}
                 </dt>
                 <dd className="mt-1 font-mono text-xl leading-none font-semibold tabular text-white">
@@ -61,7 +57,7 @@ export function AdvisoryStrip({ stats }: { stats: PortfolioStats }) {
         </div>
 
         {stats.topTenderId && (
-          <div className="flex shrink-0 flex-col items-start gap-2 lg:items-end">
+          <div className="flex shrink-0 items-start">
             <Button
               render={<Link href={`/tenders/${stats.topTenderId}`} />}
               nativeButton={false}
@@ -71,9 +67,6 @@ export function AdvisoryStrip({ stats }: { stats: PortfolioStats }) {
               Mở gói ưu tiên
               <ArrowUpRight data-icon="inline-end" />
             </Button>
-            <p className="text-[11.5px] text-white/55">
-              Xem phán quyết, khoảng trống và đề xuất xử lý
-            </p>
           </div>
         )}
       </div>

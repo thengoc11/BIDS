@@ -137,7 +137,7 @@ export function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
       <div className="min-w-0 flex-1">
         <p className="truncate text-[13px] font-medium text-foreground">{title}</p>
         <p className="hidden truncate text-[11.5px] text-muted-foreground sm:block">
-          {state.company.name} · {state.company.region}
+          {state.company.shortName} · {state.company.region}
         </p>
       </div>
 
@@ -271,10 +271,6 @@ export function Topbar({ onOpenMenu }: { onOpenMenu: () => void }) {
               <Settings2 /> Cài đặt
             </DropdownMenuItem>
           </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <p className="px-2 py-1.5 text-[11.5px] leading-relaxed text-muted-foreground">
-            Tài khoản demo – không có phiên đăng nhập thật trong bản prototype.
-          </p>
         </DropdownMenuContent>
       </DropdownMenu>
     </header>

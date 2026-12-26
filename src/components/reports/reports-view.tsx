@@ -61,7 +61,7 @@ const KIND_LABEL: Record<string, string> = {
 
 export function ReportsView() {
   const { state, analyses, ranked } = useBidPilot();
-  const { company, history, decisions, settings } = state;
+  const { company, history, settings } = state;
   const [selected, setSelected] = useState<string[]>(() => ranked.slice(0, 4).map((a) => a.tenderId));
   const [busy, setBusy] = useState<string | null>(null);
 
@@ -102,7 +102,6 @@ export function ReportsView() {
 
   const maxSectorValue = Math.max(...sectors.map(([, v]) => v.value), 1);
   const financials = [...company.financials].sort((a, b) => a.year - b.year);
-  const validCerts = company.certificates.filter((c) => isStillValid(c.expiryDate, DEMO_NOW_ISO));
 
   const compareRows: {
     label: string;
@@ -191,11 +190,10 @@ export function ReportsView() {
   };
 
   return (
-    <PageContainer className="flex flex-col gap-6">
+    <PageContainer className="flex flex-col gap-5">
       <PageHeader
-        eyebrow="Báo cáo & lịch sử phân tích"
         title="Báo cáo phục vụ ra quyết định"
-        description="Lịch sử phân tích, so sánh gói thầu và kết quả đánh giá năng lực doanh nghiệp. Mọi báo cáo đều ghi rõ nguồn dữ liệu, trích dẫn trang HSMT và thời điểm đánh giá."
+        description="Lịch sử phân tích, so sánh gói thầu và báo cáo năng lực."
         actions={
           <>
             <Button
@@ -231,11 +229,10 @@ export function ReportsView() {
             <CardTitle className="flex items-center gap-2 text-[15px] font-semibold">
               <History className="size-4 text-primary" aria-hidden />
               Lịch sử phân tích
+              <span className="font-mono text-[12px] font-normal text-muted-foreground tabular">
+                {sortedHistory.length}
+              </span>
             </CardTitle>
-            <CardDescription className="text-[12.5px]">
-              {sortedHistory.length} lần ghi nhận – gồm phân tích mới, đánh giá lại và các cập
-              nhật hồ sơ làm thay đổi phán quyết.
-            </CardDescription>
           </CardHeader>
           <CardContent className="px-0">
             <div className="overflow-x-auto">
@@ -301,8 +298,8 @@ export function ReportsView() {
               <ShieldCheck className="size-4 text-primary" aria-hidden />
               Kết quả đánh giá năng lực
             </CardTitle>
-            <CardDescription className="text-[12.5px]">
-              Tóm tắt hồ sơ năng lực tại ngày đánh giá {fmtDate(DEMO_NOW_ISO)}.
+            <CardDescription className="font-mono text-[11.5px] tabular">
+              Cập nhật {fmtDate(DEMO_NOW_ISO)}
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4 border-t border-border pt-4">
@@ -364,10 +361,6 @@ export function ReportsView() {
                   );
                 })}
               </ul>
-              <p className="text-[11.5px] text-muted-foreground">
-                {validCerts.length}/{company.certificates.length} chứng chỉ còn hiệu lực tại ngày
-                đánh giá.
-              </p>
             </div>
 
             <div className="flex flex-col gap-1.5 border-t border-border pt-3">
@@ -400,9 +393,6 @@ export function ReportsView() {
                 <Scale className="size-4 text-primary" aria-hidden />
                 So sánh gói thầu
               </CardTitle>
-              <CardDescription className="mt-1 text-[12.5px]">
-                Chọn tối đa 5 gói đã phân tích để đặt cạnh nhau theo cùng bộ tiêu chí.
-              </CardDescription>
             </div>
             <span className="font-mono text-[11.5px] text-muted-foreground tabular">
               Đang chọn {compared.length}/{ranked.length}
@@ -550,11 +540,6 @@ export function ReportsView() {
       <Card className="gap-4">
         <CardHeader>
           <CardTitle className="text-[15px] font-semibold">Báo cáo chi tiết theo gói thầu</CardTitle>
-          <CardDescription className="text-[12.5px]">
-            Mỗi báo cáo gồm thông tin gói thầu, phán quyết, danh sách yêu cầu kèm bằng chứng,
-            khoảng trống, đề xuất xử lý và khuyến nghị Bid/No-bid
-            {decisions.length > 0 ? ", kèm quyết định đã lưu của doanh nghiệp" : ""}.
-          </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-2">
           {ranked.map((analysis) => {
@@ -595,11 +580,7 @@ export function ReportsView() {
         </CardContent>
       </Card>
 
-      <DemoNote>
-        Báo cáo được tạo từ dữ liệu demo trong phiên làm việc hiện tại. Khi xuất PDF, báo cáo được
-        sinh trực tiếp trên trình duyệt bằng font Noto Sans (hỗ trợ tiếng Việt) và ghi rõ ngày
-        đánh giá.
-      </DemoNote>
+      <DemoNote>Báo cáo tạo từ dữ liệu demo trong phiên làm việc hiện tại.</DemoNote>
     </PageContainer>
   );
 }

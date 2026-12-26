@@ -24,7 +24,6 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -144,7 +143,6 @@ export function CompanyView({ initialTab }: { initialTab?: string }) {
     return daysFromNow(c.expiryDate) <= settings.certWarningDays;
   });
   const missingCertPersonnel = company.personnel.filter((p) => !p.certificate);
-  const activeTenders = state.tenders.filter((t) => t.status === "hoan_thanh");
   const jvPartners = new Set(state.jointVentures.map((j) => j.partnerId));
 
   const handleExport = async () => {
@@ -157,11 +155,10 @@ export function CompanyView({ initialTab }: { initialTab?: string }) {
   };
 
   return (
-    <PageContainer className="flex flex-col gap-6">
+    <PageContainer className="flex flex-col gap-5">
       <PageHeader
-        eyebrow="Hồ sơ năng lực doanh nghiệp"
         title={company.name}
-        description={company.description}
+        description={`${company.field} · ${company.region}`}
         actions={
           <>
             <Button variant="outline" onClick={() => setInfoOpen(true)}>
@@ -196,7 +193,7 @@ export function CompanyView({ initialTab }: { initialTab?: string }) {
               / {company.certificates.length}
             </span>
           </p>
-          <span className="text-[11.5px] text-muted-foreground">Còn hiệu lực tại ngày đánh giá</span>
+          <span className="text-[11.5px] text-muted-foreground">Còn hiệu lực</span>
         </Card>
         <Card className="gap-1.5 px-4 py-4">
           <span className="text-[12.5px] font-medium text-muted-foreground">Nhân sự chủ chốt</span>
@@ -230,8 +227,8 @@ export function CompanyView({ initialTab }: { initialTab?: string }) {
                 {cert.name} đã hết hạn
               </AlertTitle>
               <AlertDescription className="text-[12.5px] leading-relaxed text-danger-ink/90">
-                Hết hạn ngày {cert.expiryDate.split("-").reverse().join("/")}. Các gói thầu yêu
-                cầu chứng chỉ này còn hiệu lực tại thời điểm đóng thầu sẽ bị đánh giá Không đạt.
+                Hết hạn {cert.expiryDate.split("-").reverse().join("/")} – gói yêu cầu chứng chỉ
+                này sẽ bị đánh giá Không đạt.
               </AlertDescription>
               <AlertAction>
                 <Button
@@ -251,9 +248,8 @@ export function CompanyView({ initialTab }: { initialTab?: string }) {
                 {cert.name} sắp hết hạn – còn {daysFromNow(cert.expiryDate)} ngày
               </AlertTitle>
               <AlertDescription className="text-[12.5px] leading-relaxed text-warning-ink/90">
-                Hết hạn ngày {cert.expiryDate.split("-").reverse().join("/")}. Nên hoàn tất hồ sơ
-                gia hạn trước hạn đóng thầu của các gói đang theo dõi
-                {activeTenders.length > 0 ? ` (${activeTenders.length} gói đã phân tích)` : ""}.
+                Hết hạn {cert.expiryDate.split("-").reverse().join("/")} – nên gia hạn trước hạn
+                đóng thầu.
               </AlertDescription>
               <AlertAction>
                 <Button
@@ -273,8 +269,8 @@ export function CompanyView({ initialTab }: { initialTab?: string }) {
                 {missingCertPersonnel.length} nhân sự chủ chốt chưa có chứng chỉ hành nghề trong hồ sơ
               </AlertTitle>
               <AlertDescription className="text-[12.5px] leading-relaxed">
-                {missingCertPersonnel.map((p) => `${p.name} (${p.role})`).join(", ")} – điều kiện
-                nhân sự có chứng chỉ sẽ được đánh giá “Chưa chắc” cho đến khi bổ sung.
+                {missingCertPersonnel.map((p) => `${p.name} (${p.role})`).join(", ")} – sẽ được
+                đánh giá “Chưa chắc” cho đến khi bổ sung.
               </AlertDescription>
               <AlertAction>
                 <Button
@@ -350,10 +346,6 @@ export function CompanyView({ initialTab }: { initialTab?: string }) {
                     <Wallet className="size-4 text-primary" aria-hidden />
                     Năng lực tài chính
                   </CardTitle>
-                  <CardDescription className="mt-1 text-[12.5px]">
-                    Doanh thu thuần, lợi nhuận và hệ số thanh toán theo báo cáo tài chính đã kiểm
-                    toán.
-                  </CardDescription>
                 </div>
                 <Button
                   variant="outline"
@@ -432,12 +424,14 @@ export function CompanyView({ initialTab }: { initialTab?: string }) {
                 </div>
                 {latestFinance && (
                   <p className="text-[12px] leading-relaxed text-muted-foreground">
-                    Hệ số thanh toán nhanh {latestFinance.year}:{" "}
+                    Thanh khoản nhanh{" "}
                     <span className="font-mono font-medium text-foreground">
                       {latestFinance.quickRatio.toFixed(2)}
                     </span>{" "}
-                    · Tổng tài sản {fmtTY(latestFinance.totalAssets)}. Báo cáo tài chính đầy đủ:{" "}
-                    <span className="font-medium text-foreground">BCTC_{latestFinance.year}_da-kiem-toan.pdf</span>
+                    · Tổng tài sản{" "}
+                    <span className="font-mono font-medium text-foreground">
+                      {fmtTY(latestFinance.totalAssets)}
+                    </span>
                   </p>
                 )}
               </CardContent>
@@ -451,10 +445,6 @@ export function CompanyView({ initialTab }: { initialTab?: string }) {
             <CardHeader className="flex flex-row items-start justify-between gap-3">
               <div>
                 <CardTitle className="text-[15px] font-semibold">Dự án & hợp đồng đã thực hiện</CardTitle>
-                <CardDescription className="mt-1 text-[12.5px]">
-                  Là bằng chứng cho điều kiện “hợp đồng tương tự”. Cập nhật giá trị, năm hoàn
-                  thành và lĩnh vực để AI đối chiếu đúng ngưỡng.
-                </CardDescription>
               </div>
               <Button size="sm" onClick={() => setProjectDialog({ initial: null })}>
                 <Plus data-icon="inline-start" />
@@ -585,10 +575,9 @@ export function CompanyView({ initialTab }: { initialTab?: string }) {
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h2 className="text-[17px] font-semibold tracking-tight">Chứng chỉ & giấy phép</h2>
-                <p className="mt-1 text-[13px] text-muted-foreground">
-                  Cảnh báo hết hạn được tính trước {settings.certWarningDays} ngày so với ngày
-                  hiện tại; hiệu lực so với ngày đóng thầu được kiểm tra riêng cho từng gói.
+                <h2 className="text-[16px] font-semibold tracking-tight">Chứng chỉ & giấy phép</h2>
+                <p className="mt-1 font-mono text-[12px] text-muted-foreground tabular">
+                  Cảnh báo trước {settings.certWarningDays} ngày
                 </p>
               </div>
               <Button size="sm" onClick={() => setCertDialog({ initial: null })}>
@@ -705,10 +694,6 @@ export function CompanyView({ initialTab }: { initialTab?: string }) {
             <CardHeader className="flex flex-row items-start justify-between gap-3">
               <div>
                 <CardTitle className="text-[15px] font-semibold">Nhân sự chủ chốt</CardTitle>
-                <CardDescription className="mt-1 text-[12.5px]">
-                  Mỗi nhân sự gồm vai trò, số năm kinh nghiệm và chứng chỉ hành nghề (nếu có) –
-                  dùng để đối chiếu điều kiện nhân sự của gói thầu.
-                </CardDescription>
               </div>
               <Button size="sm" onClick={() => setPersonnelDialog({ initial: null })}>
                 <Plus data-icon="inline-start" />
@@ -826,10 +811,9 @@ export function CompanyView({ initialTab }: { initialTab?: string }) {
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h2 className="text-[17px] font-semibold tracking-tight">Đối tác & liên danh</h2>
-                <p className="mt-1 max-w-3xl text-[13px] leading-relaxed text-muted-foreground">
-                  Khi một đề xuất liên danh được ghi nhận cho gói thầu, dự án, chứng chỉ và nhân
-                  sự của đối tác sẽ được tính vào phán quyết đủ điều kiện của gói đó.
+                <h2 className="text-[16px] font-semibold tracking-tight">Đối tác & liên danh</h2>
+                <p className="mt-1 text-[12.5px] text-muted-foreground">
+                  Năng lực đối tác được tính vào phán quyết khi lập liên danh.
                 </p>
               </div>
               <Button size="sm" onClick={() => setPartnerDialog({ initial: null })}>
@@ -946,9 +930,8 @@ export function CompanyView({ initialTab }: { initialTab?: string }) {
       </Tabs>
 
       <DemoNote>
-        Hồ sơ năng lực là nguồn dữ liệu duy nhất để AI đối chiếu điều kiện. Thay đổi bất kỳ mục
-        nào ở đây sẽ tự động tính lại phán quyết và Fit Score cho toàn bộ gói thầu đang theo dõi –
-        không cần chạy lại phân tích thủ công.
+        Thay đổi hồ sơ năng lực sẽ tự động tính lại phán quyết và Fit Score của các gói đang theo
+        dõi.
       </DemoNote>
 
       <CompanyInfoDialog open={infoOpen} onOpenChange={setInfoOpen} company={company} />

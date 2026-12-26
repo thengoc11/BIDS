@@ -16,7 +16,6 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -77,13 +76,13 @@ export function RecommendationsTab({
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
-          <h2 className="text-[17px] font-semibold tracking-tight text-foreground">
+          <h2 className="text-[16px] font-semibold tracking-tight text-foreground">
             Đề xuất xử lý của AI
           </h2>
-          <p className="mt-1 max-w-3xl text-[13px] leading-relaxed text-muted-foreground">
+          <p className="mt-1 font-mono text-[12px] text-muted-foreground tabular">
             {recs.length > 0
-              ? `${recs.length} phương án khắc phục khoảng trống, xếp theo mức tác động tới Fit Score. Mỗi đề xuất được mô phỏng trên hồ sơ hiện tại trước khi bạn quyết định áp dụng.`
-              : "Không còn khoảng trống cần khắc phục cho gói thầu này."}
+              ? `${recs.length} phương án · xếp theo tác động tới Fit Score`
+              : "Không còn khoảng trống cần khắc phục"}
           </p>
         </div>
         <Button
@@ -101,12 +100,10 @@ export function RecommendationsTab({
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-lg border border-primary/20 bg-info-soft/60 px-3.5 py-2.5 text-[12.5px] text-info-ink">
           <span className="font-medium">Kịch bản tốt nhất:</span>
           <span>
-            áp dụng đề xuất có tác động lớn nhất đưa Fit Score từ{" "}
-            <span className="font-mono font-semibold">{analysis.fitScore}</span> lên{" "}
-            <span className="font-mono font-semibold">{bestFit}</span>.
-          </span>
-          <span className="text-info-ink/80">
-            Đây là ước tính mô phỏng, không phải kết quả thẩm định cuối cùng.
+            Fit Score{" "}
+            <span className="font-mono font-semibold">{analysis.fitScore}</span> →{" "}
+            <span className="font-mono font-semibold">{bestFit}</span> nếu áp dụng đề xuất có tác
+            động lớn nhất.
           </span>
         </div>
       )}
@@ -119,8 +116,7 @@ export function RecommendationsTab({
             </EmptyMedia>
             <EmptyTitle>Không còn đề xuất cần xử lý</EmptyTitle>
             <EmptyDescription>
-              Hồ sơ năng lực đã đáp ứng toàn bộ điều kiện của gói thầu. Bước tiếp theo là chốt
-              quyết định Bid/No-bid và chuẩn bị hồ sơ dự thầu.
+              Hồ sơ năng lực đã đáp ứng toàn bộ điều kiện của gói thầu.
             </EmptyDescription>
           </EmptyHeader>
           <Button onClick={() => onOpenTab("decision")}>
@@ -265,9 +261,6 @@ export function RecommendationsTab({
             <CardTitle className="text-[15px] font-semibold">
               Đã áp dụng cho gói thầu này ({tender.fixes.length})
             </CardTitle>
-            <CardDescription className="text-[12.5px]">
-              Mỗi thay đổi được AI tính lại ngay và ghi vào lịch sử phân tích.
-            </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-1.5 border-t border-border pt-3">
             {[...tender.fixes].reverse().map((fix) => (
@@ -284,8 +277,7 @@ export function RecommendationsTab({
       )}
 
       <DemoNote>
-        Kết quả mô phỏng dựa trên dữ liệu hồ sơ năng lực hiện tại. Khi áp dụng đề xuất, bạn nên
-        kiểm tra lại tài liệu gốc trước khi nộp hồ sơ dự thầu.
+        Kết quả mô phỏng từ hồ sơ năng lực hiện tại – kiểm tra lại tài liệu gốc trước khi nộp.
       </DemoNote>
     </div>
   );

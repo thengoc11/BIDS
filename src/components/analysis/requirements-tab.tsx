@@ -99,14 +99,13 @@ export function RequirementsTab({
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-3 xl:flex-row xl:items-end xl:justify-between">
         <div className="min-w-0">
-          <h2 className="text-[17px] font-semibold tracking-tight text-foreground">
+          <h2 className="text-[16px] font-semibold tracking-tight text-foreground">
             Yêu cầu bóc tách từ HSMT
           </h2>
-          <p className="mt-1 max-w-2xl text-[13px] leading-relaxed text-muted-foreground">
-            {analysis.counts.total} yêu cầu được trích xuất, trong đó {nonScoring} điều kiện dùng
-            để kết luận đủ điều kiện và {analysis.counts.scoring} tiêu chí chấm điểm. Kết quả:{" "}
-            <span className="font-medium text-foreground">{analysis.counts.dat} đạt</span> ·{" "}
-            {analysis.counts.chuaChac} chưa chắc · {analysis.counts.khongDat} không đạt.
+          <p className="mt-1 font-mono text-[12px] text-muted-foreground tabular">
+            {analysis.counts.total} yêu cầu · {nonScoring} điều kiện · {analysis.counts.scoring} tiêu
+            chí chấm điểm · {analysis.counts.dat} đạt · {analysis.counts.chuaChac} chưa chắc ·{" "}
+            {analysis.counts.khongDat} không đạt
           </p>
         </div>
 

@@ -21,9 +21,7 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -64,7 +62,6 @@ import { StatusBadge } from "@/components/shared/status";
 import { ScoreMeter, DemoNote } from "@/components/shared/ui-bits";
 import { cn } from "@/lib/utils";
 import { useBidPilot } from "@/lib/store";
-import { ANALYSIS_STATUS_LABEL } from "@/lib/constants";
 import {
   PROCESSING_FILTER_OPTIONS,
   SECTOR_FILTER_OPTIONS,
@@ -190,11 +187,10 @@ export function PipelineView({ initialUpload = false }: { initialUpload?: boolea
   };
 
   return (
-    <PageContainer className="flex flex-col gap-6">
+      <PageContainer className="flex flex-col gap-5">
       <PageHeader
-        eyebrow="Danh mục gói thầu"
         title="Tất cả cơ hội đấu thầu trong một nơi"
-        description="Tải lên hồ sơ mời thầu, theo dõi trạng thái xử lý của AI và chạy phân tích cho một hoặc nhiều gói. Mỗi gói giữ nguyên tệp HSMT, điều kiện bóc tách và lịch sử đánh giá."
+        description="Tải lên HSMT, theo dõi trạng thái và chạy phân tích AI cho từng gói."
         actions={
           <>
             <Button variant="outline" onClick={() => setManualOpen(true)}>
@@ -211,14 +207,11 @@ export function PipelineView({ initialUpload = false }: { initialUpload?: boolea
 
       <Card className="gap-4">
         <CardHeader className="gap-3">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <CardTitle className="text-[15px] font-semibold">Danh mục gói thầu</CardTitle>
-              <CardDescription className="mt-1 text-[12.5px]">
-                {tenders.length} gói thầu · {tenders.filter((t) => t.status === "hoan_thanh").length} đã
-                phân tích · {pendingTenders.length} chờ xử lý
-              </CardDescription>
-            </div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="font-mono text-[12px] text-muted-foreground tabular">
+              {tenders.length} gói · {tenders.filter((t) => t.status === "hoan_thanh").length} đã
+              phân tích · {pendingTenders.length} chờ xử lý
+            </p>
             {pendingTenders.length > 0 && (
               <Button
                 variant="secondary"
@@ -556,9 +549,7 @@ export function PipelineView({ initialUpload = false }: { initialUpload?: boolea
       </Card>
 
       <DemoNote>
-        Gói thầu tải lên được phân tích theo bộ điều kiện mẫu của BidPilot và đối chiếu với hồ sơ
-        năng lực hiện tại. Trạng thái “{ANALYSIS_STATUS_LABEL.hoan_thanh}” nghĩa là AI đã hoàn tất
-        bóc tách và gắn trích dẫn, không phải kết quả thẩm định pháp lý.
+        Phân tích dùng bộ điều kiện mẫu và hồ sơ năng lực hiện tại – không phải thẩm định pháp lý.
       </DemoNote>
 
       {uploadOpen && <UploadDialog onClose={() => setUploadOpen(false)} />}

@@ -29,13 +29,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { PageContainer } from "@/components/shared/page-header";
-import { StatusBadge } from "@/components/shared/status";
-import { DemoNote, MetaItem, SectionLabel } from "@/components/shared/ui-bits";
+import { DemoNote, MetaItem } from "@/components/shared/ui-bits";
 import { cn } from "@/lib/utils";
 import { useBidPilot } from "@/lib/store";
 import { exportTenderReport } from "@/lib/report-export";
 import {
-  daysFromNow,
   fmtDate,
   fmtDateTime,
   fmtDeadline,
@@ -216,8 +214,7 @@ export function TenderAnalysisView({
           </span>
           <h1 className="text-lg font-semibold">Không tìm thấy gói thầu</h1>
           <p className="max-w-md text-[13px] leading-relaxed text-muted-foreground">
-            Gói thầu này không có trong danh mục hiện tại. Dữ liệu demo được lưu trong phiên làm
-            việc – tải lại trang sẽ đưa danh mục về trạng thái ban đầu.
+            Gói thầu không có trong danh mục hiện tại.
           </p>
           <Button render={<Link href="/tenders" />} nativeButton={false}>
             Về danh mục gói thầu
@@ -280,8 +277,8 @@ export function TenderAnalysisView({
                 {isError
                   ? tender.error ?? "Tệp HSMT bị lỗi hoặc không đúng định dạng PDF."
                   : isRunning
-                    ? "Hệ thống đang đọc cấu trúc HSMT, bóc tách điều kiện và đối chiếu hồ sơ năng lực. Kết quả sẽ hiển thị ngay khi hoàn tất."
-                    : `AI sẽ đọc ${tender.totalPages} trang HSMT, bóc tách điều kiện kèm trích dẫn trang nguồn và đối chiếu với hồ sơ năng lực của ${state.company.shortName}.`}
+                    ? "Đang bóc tách điều kiện và đối chiếu hồ sơ năng lực."
+                    : `AI sẽ đọc ${tender.totalPages} trang HSMT và đối chiếu với hồ sơ năng lực của ${state.company.shortName}.`}
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2">
@@ -313,9 +310,6 @@ export function TenderAnalysisView({
                 </>
               )}
             </div>
-            {!isRunning && !isError && tender.status === "cho_phan_tich" && (
-              <SectionLabel>Chưa có kết quả phân tích cho gói thầu này</SectionLabel>
-            )}
           </CardContent>
         </Card>
         {run && <p className="sr-only">Đang có tiến trình phân tích chạy.</p>}
@@ -355,7 +349,7 @@ export function TenderAnalysisView({
         onOpenViewer={() => openHsmt(1)}
       />
 
-      <DecisionBand tender={tender} analysis={analysis} onOpenTab={setTab} />
+      <DecisionBand analysis={analysis} onOpenTab={setTab} />
 
       <div className="flex flex-wrap items-center gap-2">
         <Button variant="outline" onClick={() => startAnalysis([tender.id], "reevaluate")}>
@@ -393,10 +387,6 @@ export function TenderAnalysisView({
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
-        <span className="ml-auto inline-flex items-center gap-2 text-[12px] text-muted-foreground">
-          <StatusBadge status={analysis.verdict} compact />
-          <span className="font-mono tabular">Fit {analysis.fitScore}/100</span>
-        </span>
       </div>
 
       <Tabs
@@ -470,8 +460,7 @@ export function TenderAnalysisView({
       </Tabs>
 
       <DemoNote>
-        Gói thầu {tender.code} · còn {Math.max(daysFromNow(tender.deadline), 0)} ngày đến hạn nộp.
-        Kết quả phân tích được sinh từ dữ liệu demo và không thay thế thẩm định pháp lý.
+        Kết quả phân tích từ dữ liệu demo – không thay thế thẩm định pháp lý.
       </DemoNote>
     </PageContainer>
   );

@@ -57,7 +57,7 @@ function NavItem({
 
 function GroupLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="px-3 pt-5 pb-1.5 font-mono text-[10px] font-medium tracking-[0.18em] text-sidebar-foreground/50 uppercase">
+    <p className="px-3 pt-5 pb-1.5 text-[11px] font-medium tracking-[0.08em] text-sidebar-foreground/45 uppercase">
       {children}
     </p>
   );
@@ -184,12 +184,8 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
 
       <div className="border-t border-sidebar-border px-4 py-3.5">
-        <p className="text-[11.5px] leading-relaxed text-sidebar-foreground/70">
-          <span className="font-medium text-sidebar-foreground">Chế độ demo.</span> Dữ liệu
-          mô phỏng, không dùng cho thẩm định pháp lý thực tế.
-        </p>
-        <p className="mt-2 font-mono text-[10px] tracking-wider text-sidebar-foreground/40 uppercase">
-          BidPilot AI · v0.9.2
+        <p className="text-[11.5px] text-sidebar-foreground/65">
+          <span className="font-medium text-sidebar-foreground">Demo</span> · Dữ liệu mô phỏng
         </p>
       </div>
     </div>

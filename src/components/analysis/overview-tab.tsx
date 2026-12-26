@@ -62,7 +62,7 @@ export function OverviewTab({
             <dl className="grid gap-x-6 gap-y-3 border-t border-border pt-4 sm:grid-cols-2">
               {facts.map((fact) => (
                 <div key={fact.label} className="flex flex-col gap-0.5">
-                  <dt className="text-[11.5px] font-medium tracking-wide text-muted-foreground uppercase">
+                  <dt className="text-[11px] font-medium tracking-[0.06em] text-muted-foreground uppercase">
                     {fact.label}
                   </dt>
                   <dd className="text-[13px] leading-snug font-medium text-foreground">
@@ -140,10 +140,7 @@ export function OverviewTab({
               Việc cần làm trước hạn nộp
             </CardTitle>
             <CardDescription className="text-[13px]">
-              Hạn đóng thầu {fmtDeadline(tender.deadline)} – còn {analysis.daysToDeadline} ngày.
-              {analysis.todo.length > 0
-                ? ` Còn ${analysis.todo.length} việc cần xử lý.`
-                : " Không còn việc tồn đọng."}
+              Hạn {fmtDeadline(tender.deadline)} – còn {analysis.daysToDeadline} ngày
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-4 border-t border-border pt-4">
@@ -220,11 +217,8 @@ export function OverviewTab({
         <Card className="gap-3">
           <CardHeader>
             <CardTitle className="text-[15px] font-semibold">
-              Điều kiện loại trực tiếp
+              Điều kiện loại trực tiếp · {eliminating.length}
             </CardTitle>
-            <CardDescription className="text-[13px]">
-              {eliminating.length} điều kiện tiên quyết – vi phạm một điều kiện là hồ sơ bị loại.
-            </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-1 border-t border-border pt-3">
             {eliminating.length === 0 ? (
@@ -291,8 +285,7 @@ export function OverviewTab({
                 </p>
               ))}
               <p className="text-[12px] leading-relaxed text-muted-foreground">
-                Năng lực, chứng chỉ và nhân sự của thành viên liên danh được tính khi đối chiếu
-                điều kiện. Cần bổ sung thỏa thuận liên danh theo Mẫu số 03.
+                Đã tính năng lực thành viên liên danh. Cần bổ sung thỏa thuận liên danh (Mẫu 03).
               </p>
             </CardContent>
           </Card>

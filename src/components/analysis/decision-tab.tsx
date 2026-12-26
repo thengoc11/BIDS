@@ -83,9 +83,6 @@ export function DecisionTab({
         <Card className="gap-0">
           <CardHeader className="pb-3">
             <CardTitle className="text-[15px] font-semibold">Cơ sở ra quyết định</CardTitle>
-            <CardDescription className="text-[13px]">
-              Tổng hợp từ phán quyết đủ điều kiện, khoảng trống và giá trị cơ hội của gói thầu.
-            </CardDescription>
           </CardHeader>
           <CardContent className="px-4 sm:px-6">
             <dl className="divide-y divide-border border-t border-border">
@@ -156,8 +153,7 @@ export function DecisionTab({
               <BasisRow label="Chi phí & nguồn lực dự kiến">
                 <span>{tender.estimatedEffort}</span>
                 <span className="mt-1 block text-[12.5px] text-muted-foreground">
-                  Ước tính cho toàn bộ vòng chuẩn bị hồ sơ đến khi nộp; chưa gồm chi phí bảo đảm
-                  dự thầu và bảo lãnh thực hiện hợp đồng.
+                  Chưa gồm bảo đảm dự thầu và bảo lãnh thực hiện hợp đồng.
                 </span>
               </BasisRow>
 
@@ -215,10 +211,6 @@ export function DecisionTab({
         <Card className="gap-3">
           <CardHeader>
             <CardTitle className="text-[15px] font-semibold">Lịch sử quyết định</CardTitle>
-            <CardDescription className="text-[12.5px]">
-              Mọi quyết định Bid/No-bid đều được lưu kèm người thực hiện và kết quả đánh giá tại
-              thời điểm lưu.
-            </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col gap-2 border-t border-border pt-3">
             {current.length === 0 ? (
@@ -424,9 +416,7 @@ export function DecisionTab({
         </Card>
 
         <DemoNote>
-          BidPilot AI chỉ hỗ trợ ra quyết định. Kết luận đủ điều kiện và khuyến nghị Bid/No-bid
-          không thay thế thẩm định pháp lý, thẩm định giá hay cam kết của doanh nghiệp. Người có
-          thẩm quyền chịu trách nhiệm cuối cùng.
+          BidPilot AI chỉ hỗ trợ ra quyết định – không thay thế thẩm định pháp lý hay thẩm định giá.
         </DemoNote>
       </div>
     </div>

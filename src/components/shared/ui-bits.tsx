@@ -46,7 +46,7 @@ export function SectionLabel({
   return (
     <span
       className={cn(
-        "font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-muted-foreground",
+        "text-[11px] font-medium tracking-[0.06em] text-muted-foreground uppercase",
         className,
       )}
     >
@@ -130,7 +130,7 @@ export function MetaItem({
 }) {
   return (
     <div className={cn("flex min-w-0 flex-col gap-1", className)}>
-      <span className="text-[11.5px] font-medium uppercase tracking-wide text-muted-foreground">
+      <span className="text-[11px] font-medium tracking-[0.06em] text-muted-foreground uppercase">
         {label}
       </span>
       <span className="text-sm font-medium text-foreground">{children}</span>

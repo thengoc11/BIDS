@@ -1,5 +1,4 @@
 import { cn } from "@/lib/utils";
-import { SectionLabel } from "./ui-bits";
 
 export function PageContainer({
   children,
@@ -16,13 +15,11 @@ export function PageContainer({
 }
 
 export function PageHeader({
-  eyebrow,
   title,
   description,
   actions,
   className,
 }: {
-  eyebrow?: string;
   title: React.ReactNode;
   description?: React.ReactNode;
   actions?: React.ReactNode;
@@ -36,12 +33,11 @@ export function PageHeader({
       )}
     >
       <div className="min-w-0">
-        {eyebrow && <SectionLabel>{eyebrow}</SectionLabel>}
-        <h1 className="mt-1.5 text-2xl leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-[28px]">
+        <h1 className="text-[24px] leading-tight font-semibold tracking-tight text-balance text-foreground sm:text-[28px]">
           {title}
         </h1>
         {description && (
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-pretty text-muted-foreground">
+          <p className="mt-1.5 max-w-2xl text-[13.5px] leading-relaxed text-pretty text-muted-foreground">
             {description}
           </p>
         )}

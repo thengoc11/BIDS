@@ -58,8 +58,7 @@ export function GapsTab({
           </EmptyMedia>
           <EmptyTitle>Không còn khoảng trống nào</EmptyTitle>
           <EmptyDescription>
-            Toàn bộ điều kiện bắt buộc và loại trực tiếp đã được đáp ứng theo hồ sơ năng lực hiện
-            tại. Bạn có thể chuyển sang bước chốt quyết định Bid/No-bid.
+            Toàn bộ điều kiện bắt buộc và loại trực tiếp đã được đáp ứng.
           </EmptyDescription>
         </EmptyHeader>
         <Button onClick={() => onOpenTab("decision")}>
@@ -73,13 +72,11 @@ export function GapsTab({
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <h2 className="text-[17px] font-semibold tracking-tight text-foreground">
+        <h2 className="text-[16px] font-semibold tracking-tight text-foreground">
           Khoảng trống & rủi ro
         </h2>
-        <p className="mt-1 max-w-3xl text-[13px] leading-relaxed text-muted-foreground">
-          {analysis.gaps.length} khoảng trống giữa yêu cầu của HSMT và năng lực hiện tại, trong đó{" "}
-          {eliminatingGaps.length} điều kiện loại trực tiếp. Mỗi khoảng trống đi kèm nguyên nhân,
-          ảnh hưởng và phương án xử lý cụ thể.
+        <p className="mt-1 font-mono text-[12px] text-muted-foreground tabular">
+          {analysis.gaps.length} khoảng trống · {eliminatingGaps.length} điều kiện loại trực tiếp
         </p>
       </div>
 
@@ -90,9 +87,7 @@ export function GapsTab({
             {eliminatingGaps.length} điều kiện loại trực tiếp chưa đáp ứng
           </AlertTitle>
           <AlertDescription className="text-[12.5px] leading-relaxed text-danger-ink/90">
-            Hồ sơ dự thầu có thể bị loại ở bước kiểm tra tính hợp lệ nếu không xử lý trước ngày{" "}
-            {fmtDate(tender.deadline)}. Ưu tiên xử lý các khoảng trống được đánh dấu “Nghiêm
-            trọng” bên dưới.
+            Hồ sơ có thể bị loại nếu không xử lý trước {fmtDate(tender.deadline)}.
           </AlertDescription>
           <AlertAction>
             <Button variant="outline" size="sm" onClick={() => onOpenTab("recommendations")}>

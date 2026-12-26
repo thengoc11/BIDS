@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -90,11 +89,10 @@ export function SettingsView() {
   };
 
   return (
-    <PageContainer className="flex flex-col gap-6">
+    <PageContainer className="flex flex-col gap-5">
       <PageHeader
-        eyebrow="Cài đặt"
         title="Cấu hình không gian làm việc"
-        description={`Áp dụng cho ${company.shortName}. Thay đổi được lưu ngay trong phiên làm việc và ảnh hưởng tới cảnh báo, phân tích và nội dung báo cáo.`}
+        description={`Áp dụng cho ${company.shortName}. Thay đổi được lưu ngay trong phiên làm việc.`}
       />
 
       <div className="grid gap-5 lg:grid-cols-2 lg:items-start">
@@ -105,9 +103,6 @@ export function SettingsView() {
                 <Sliders className="size-4 text-primary" aria-hidden />
                 Doanh nghiệp & dữ liệu mặc định
               </CardTitle>
-              <CardDescription className="text-[12.5px]">
-                Dùng khi tạo gói thầu mới từ HSMT tải lên hoặc nhập thủ công.
-              </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-4 border-t border-border pt-4">
               <Field>
@@ -118,9 +113,7 @@ export function SettingsView() {
                   onChange={(event) => patch({ defaultProvince: event.target.value })}
                   className="max-w-xs"
                 />
-                <FieldDescription>
-                  Tự điền vào trường “Tỉnh / thành” khi thêm gói thầu mới.
-                </FieldDescription>
+                <FieldDescription>Tự điền khi thêm gói thầu mới.</FieldDescription>
               </Field>
               <Separator />
               <div className="grid gap-4 sm:grid-cols-2">
@@ -142,9 +135,6 @@ export function SettingsView() {
                 <Bell className="size-4 text-primary" aria-hidden />
                 Ngưỡng cảnh báo & nhắc việc
               </CardTitle>
-              <CardDescription className="text-[12.5px]">
-                Điều khiển các cảnh báo hiển thị trên thanh thông báo và trong hồ sơ năng lực.
-              </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-4 border-t border-border pt-4">
               <div className="grid gap-4 sm:grid-cols-2">
@@ -165,9 +155,6 @@ export function SettingsView() {
                     }
                     className="w-28 font-mono"
                   />
-                  <FieldDescription>
-                    Chứng chỉ hết hạn trong khoảng này sẽ được đánh dấu “Sắp hết hạn”.
-                  </FieldDescription>
                 </Field>
                 <Field>
                   <FieldLabel htmlFor="set-deadline-days">
@@ -191,30 +178,27 @@ export function SettingsView() {
                     }
                     className="w-28 font-mono"
                   />
-                  <FieldDescription>
-                    Gói thầu có hạn nộp trong khoảng này sẽ xuất hiện trong thông báo.
-                  </FieldDescription>
                 </Field>
               </div>
               <Separator />
               <SwitchRow
                 id="set-notify-cert"
                 title="Thông báo chứng chỉ hết hạn / sắp hết hạn"
-                description="Hiển thị trên biểu tượng chuông ở thanh trên cùng và trong Hồ sơ năng lực."
+                description="Hiện trên chuông thông báo và Hồ sơ năng lực."
                 checked={settings.notifyCertExpiry}
                 onCheckedChange={(checked) => patch({ notifyCertExpiry: checked })}
               />
               <SwitchRow
                 id="set-notify-deadline"
                 title="Thông báo hạn đóng thầu sắp tới"
-                description="Nhắc trước hạn nộp theo số ngày ở trên."
+                description="Nhắc theo số ngày ở trên."
                 checked={settings.notifyDeadline}
                 onCheckedChange={(checked) => patch({ notifyDeadline: checked })}
               />
               <SwitchRow
                 id="set-notify-digest"
                 title="Bản tin tổng hợp hằng tuần (demo)"
-                description="Trong bản prototype, tùy chọn này chỉ lưu trạng thái – chưa gửi email thật."
+                description="Chỉ lưu trạng thái – chưa gửi email."
                 checked={settings.notifyWeeklyDigest}
                 onCheckedChange={(checked) => patch({ notifyWeeklyDigest: checked })}
               />
@@ -227,29 +211,26 @@ export function SettingsView() {
                 <Sparkles className="size-4 text-primary" aria-hidden />
                 Phân tích & kiểm chứng
               </CardTitle>
-              <CardDescription className="text-[12.5px]">
-                Các lớp kiểm chứng giúp hạn chế kết luận sai của AI.
-              </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-4 border-t border-border pt-4">
               <SwitchRow
                 id="set-ocr"
                 title="Đọc OCR cho hồ sơ scan chất lượng thấp"
-                description="Trích xuất nội dung từ bản scan, đồng thời gắn cảnh báo độ tin cậy khi nội dung mờ."
+                description="Trích xuất nội dung bản scan, gắn cảnh báo độ tin cậy."
                 checked={settings.ocrEnabled}
                 onCheckedChange={(checked) => patch({ ocrEnabled: checked })}
               />
               <SwitchRow
                 id="set-verify-numbers"
                 title="Kiểm chứng số liệu, ngày tháng bằng rule engine"
-                description="Ngưỡng giá trị, số năm, ngày hiệu lực chứng chỉ được kiểm tra lại bằng quy tắc cứng thay vì chỉ dựa vào suy luận của mô hình."
+                description="Kiểm tra lại ngưỡng, số năm, ngày hiệu lực bằng quy tắc cứng."
                 checked={settings.verifyNumbers}
                 onCheckedChange={(checked) => patch({ verifyNumbers: checked })}
               />
               <SwitchRow
                 id="set-human-approval"
                 title="Bắt buộc con người phê duyệt trước khi chốt quyết định"
-                description="Mọi quyết định Bid/No-bid phải do người dùng lưu kèm tên người thực hiện; AI không tự động quyết định thay doanh nghiệp."
+                description="Quyết định Bid/No-bid do người dùng lưu kèm tên người thực hiện."
                 checked={settings.humanApprovalRequired}
                 onCheckedChange={(checked) => patch({ humanApprovalRequired: checked })}
                 disabled
@@ -257,7 +238,7 @@ export function SettingsView() {
               <SwitchRow
                 id="set-auto-analyze"
                 title="Tự động phân tích sau khi tải HSMT"
-                description="Bỏ qua bước xác nhận thông tin nếu thông tin gợi ý từ tệp đã đầy đủ và bắt đầu phân tích ngay."
+                description="Phân tích ngay sau khi chọn tệp, bỏ bước xác nhận."
                 checked={settings.autoAnalyzeOnUpload}
                 onCheckedChange={(checked) =>
                   patch(
@@ -279,29 +260,26 @@ export function SettingsView() {
                 <FileDown className="size-4 text-primary" aria-hidden />
                 Nội dung báo cáo PDF
               </CardTitle>
-              <CardDescription className="text-[12.5px]">
-                Áp dụng cho báo cáo phân tích gói thầu được xuất từ màn hình Phân tích và Báo cáo.
-              </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-4 border-t border-border pt-4">
               <SwitchRow
                 id="set-report-evidence"
                 title="Kèm bằng chứng đối chiếu cho từng yêu cầu"
-                description="Thêm cột “Bằng chứng đối chiếu” vào bảng yêu cầu trong báo cáo."
+                description="Thêm cột “Bằng chứng đối chiếu”."
                 checked={settings.reportIncludeEvidence}
                 onCheckedChange={(checked) => patch({ reportIncludeEvidence: checked })}
               />
               <SwitchRow
                 id="set-report-citations"
                 title="Kèm trích dẫn mục và trang nguồn"
-                description="Thêm cột “Trích dẫn nguồn” (mục HSMT, ngưỡng, trang) để tra cứu lại."
+                description="Thêm cột “Trích dẫn nguồn” (mục, ngưỡng, trang)."
                 checked={settings.reportIncludeCitations}
                 onCheckedChange={(checked) => patch({ reportIncludeCitations: checked })}
               />
               <SwitchRow
                 id="set-report-gaps"
                 title="Kèm phân tích khoảng trống & rủi ro"
-                description="Thêm mục 3 với nguyên nhân, ảnh hưởng và mức độ nghiêm trọng của từng khoảng trống."
+                description="Thêm mục khoảng trống & rủi ro."
                 checked={settings.reportIncludeGaps}
                 onCheckedChange={(checked) => patch({ reportIncludeGaps: checked })}
               />
@@ -326,20 +304,14 @@ export function SettingsView() {
                 </Badge>
               </div>
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">
-                Trong bản prototype, kết quả phân tích được sinh từ bộ quy tắc đối chiếu và kịch
-                bản mô phỏng chạy hoàn toàn trong trình duyệt. Khi tích hợp mô hình thật, phần
-                suy luận điều kiện có thể thay bằng mô hình ngôn ngữ chạy nội bộ (vLLM/Ollama) để
-                giữ dữ liệu doanh nghiệp trong hạ tầng riêng.
+                Kết quả sinh từ bộ quy tắc đối chiếu chạy cục bộ trong trình duyệt.
               </p>
               <Separator />
-              <div className="flex flex-col gap-1.5">
-                <SectionLabel>Ngữ cảnh đánh giá</SectionLabel>
-                <p className="text-[12.5px] leading-relaxed text-muted-foreground">
-                  Ngày tham chiếu của dữ liệu demo:{" "}
-                  <span className="font-mono text-foreground">{fmtDate(DEMO_NOW_ISO)}</span>. Hạn
-                  nộp, ngày hết hạn chứng chỉ và số ngày còn lại được tính theo mốc này để dữ liệu
-                  demo luôn nhất quán.
-                </p>
+              <div className="flex items-center justify-between gap-2">
+                <SectionLabel>Ngày tham chiếu</SectionLabel>
+                <span className="font-mono text-[12.5px] text-foreground">
+                  {fmtDate(DEMO_NOW_ISO)}
+                </span>
               </div>
             </CardContent>
           </Card>
@@ -350,10 +322,6 @@ export function SettingsView() {
                 <Download className="size-4 text-primary" aria-hidden />
                 Dữ liệu demo
               </CardTitle>
-              <CardDescription className="text-[12.5px]">
-                Dữ liệu demo được lưu trong phiên làm việc hiện tại; tải lại trang sẽ đưa danh
-                mục về trạng thái ban đầu.
-              </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-3 border-t border-border pt-4">
               <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-[12.5px]">
@@ -386,8 +354,8 @@ export function SettingsView() {
       </div>
 
       <DemoNote>
-        BidPilot AI bản demo – mọi thành phần phân tích, cảnh báo và báo cáo đều chạy trên dữ liệu
-        mô phỏng. Không sử dụng kết quả cho thẩm định pháp lý hoặc quyết định đấu thầu thực tế.
+        Bản demo – kết quả mô phỏng, không dùng cho thẩm định pháp lý hoặc quyết định đấu thầu thực
+        tế.
       </DemoNote>
 
       <ConfirmDialog

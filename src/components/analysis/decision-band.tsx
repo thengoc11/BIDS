@@ -9,8 +9,7 @@ import { Button } from "@/components/ui/button";
 import { AdvisoryBadge } from "@/components/shared/status";
 import { InfoHint, ScoreMeter, SectionLabel } from "@/components/shared/ui-bits";
 import { cn } from "@/lib/utils";
-import { fmtDate } from "@/lib/format";
-import type { Tender, TenderAnalysis } from "@/lib/types";
+import type { TenderAnalysis } from "@/lib/types";
 
 function VerdictGlyph({ verdict }: { verdict: TenderAnalysis["verdict"] }) {
   if (verdict === "dat") return <CheckCircle2 className="size-8 text-[#7fe0b0]" aria-hidden />;
@@ -25,11 +24,9 @@ const VERDICT_TEXT: Record<TenderAnalysis["verdict"], string> = {
 };
 
 export function DecisionBand({
-  tender,
   analysis,
   onOpenTab,
 }: {
-  tender: Tender;
   analysis: TenderAnalysis;
   onOpenTab: (tab: "requirements" | "gaps" | "recommendations" | "decision") => void;
 }) {
@@ -43,10 +40,10 @@ export function DecisionBand({
 
   const verdictSentence =
     analysis.verdict === "dat"
-      ? `Toàn bộ ${nonScoring} điều kiện bắt buộc và loại trực tiếp đã được đối chiếu và đáp ứng theo hồ sơ năng lực hiện tại.`
+      ? `${nonScoring}/${nonScoring} điều kiện bắt buộc và loại trực tiếp đã đáp ứng.`
       : analysis.verdict === "khong_dat"
-        ? `Còn ${analysis.counts.khongDat} điều kiện chưa đáp ứng${analysis.counts.eliminatingRisks > 0 ? `, trong đó ${analysis.counts.eliminatingRisks} điều kiện loại trực tiếp` : ""}. Hồ sơ có nguy cơ bị loại nếu không xử lý trước ${fmtDate(tender.deadline)}.`
-        : `Còn ${analysis.counts.chuaChac} điều kiện cần xác minh hoặc bổ sung trước khi kết luận. Chưa có điều kiện nào bị đánh giá là không đạt.`;
+        ? `${analysis.counts.khongDat} điều kiện chưa đáp ứng${analysis.counts.eliminatingRisks > 0 ? `, trong đó ${analysis.counts.eliminatingRisks} điều kiện loại trực tiếp` : ""}.`
+        : `${analysis.counts.chuaChac} điều kiện cần xác minh, ${analysis.counts.khongDat} điều kiện không đạt.`;
 
   const ledger = [
     { label: "Đạt", value: analysis.counts.dat, dot: "bg-[#7fe0b0]" },
@@ -68,7 +65,7 @@ export function DecisionBand({
       <div className="relative grid gap-7 p-5 sm:p-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col">
           <SectionLabel className="text-white/50">
-            Phán quyết đủ điều kiện · {nonScoring} điều kiện đã đối chiếu
+            Phán quyết · {nonScoring} điều kiện đã đối chiếu
           </SectionLabel>
 
           <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -89,9 +86,7 @@ export function DecisionBand({
 
           <div className="mt-5 border-t border-white/10 pt-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[10.5px] tracking-[0.14em] text-white/50 uppercase">
-                Khuyến nghị của AI
-              </span>
+              <SectionLabel className="text-white/50">Khuyến nghị của AI</SectionLabel>
               <AdvisoryBadge
                 advisory={analysis.advisory}
                 className="border-white/20 bg-white/10 text-white"

@@ -4,7 +4,6 @@ import { Cell, Pie, PieChart, Bar, BarChart, XAxis, YAxis } from "recharts";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -17,11 +16,7 @@ import {
 import { StatusBadge } from "@/components/shared/status";
 import { cn } from "@/lib/utils";
 import { daysFromNow, fmtDate, fmtTY } from "@/lib/format";
-import type {
-  BidPilotState,
-  Status,
-  TenderAnalysis,
-} from "@/lib/types";
+import type { Status, TenderAnalysis } from "@/lib/types";
 import type { PortfolioStats } from "@/lib/portfolio";
 
 const DONUT_CONFIG: ChartConfig = {
@@ -37,11 +32,9 @@ const SECTOR_CONFIG: ChartConfig = {
 
 export function PortfolioCharts({
   stats,
-  state,
   analyses,
 }: {
   stats: PortfolioStats;
-  state: BidPilotState;
   analyses: Record<string, TenderAnalysis>;
 }) {
   const donutData: { key: Status | "pending"; value: number; fill: string }[] = [
@@ -64,9 +57,6 @@ export function PortfolioCharts({
           <CardTitle className="text-[15px] font-semibold">
             Trạng thái đủ điều kiện
           </CardTitle>
-          <CardDescription className="text-[12.5px]">
-            Phán quyết AI theo từng gói đã đối chiếu hồ sơ năng lực.
-          </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
           <div className="relative mx-auto h-44 w-full max-w-[220px]">
@@ -128,9 +118,6 @@ export function PortfolioCharts({
       <Card className="gap-3">
         <CardHeader>
           <CardTitle className="text-[15px] font-semibold">Phân bố theo lĩnh vực</CardTitle>
-          <CardDescription className="text-[12.5px]">
-            Số gói thầu và tổng giá trị theo từng lĩnh vực.
-          </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
           <ChartContainer
@@ -147,7 +134,7 @@ export function PortfolioCharts({
               <YAxis
                 type="category"
                 dataKey="sector"
-                width={80}
+                width={92}
                 tickLine={false}
                 axisLine={false}
                 tickMargin={6}
@@ -177,9 +164,6 @@ export function PortfolioCharts({
       <Card className="gap-3">
         <CardHeader>
           <CardTitle className="text-[15px] font-semibold">Hạn đóng thầu sắp tới</CardTitle>
-          <CardDescription className="text-[12.5px]">
-            Thứ tự theo thời gian – ưu tiên xử lý các gói gần hạn.
-          </CardDescription>
         </CardHeader>
         <CardContent>
           {stats.deadlines.length === 0 ? (
@@ -243,12 +227,6 @@ export function PortfolioCharts({
                 );
               })}
             </ol>
-          )}
-          {state.settings.deadlineReminderDays > 0 && (
-            <p className="mt-2 border-t border-border pt-2.5 text-[11.5px] leading-relaxed text-muted-foreground">
-              Cảnh báo hạn nộp được bật trước {state.settings.deadlineReminderDays} ngày trong
-              Cài đặt.
-            </p>
           )}
         </CardContent>
       </Card>

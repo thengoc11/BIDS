@@ -5,7 +5,6 @@ import { useMemo } from "react";
 import { ArrowUpRight, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageContainer, PageHeader } from "@/components/shared/page-header";
-import { DemoNote } from "@/components/shared/ui-bits";
 import { useBidPilot } from "@/lib/store";
 import { computePortfolio } from "@/lib/portfolio";
 import { KpiCards } from "./kpi-cards";
@@ -21,11 +20,10 @@ export function DashboardView() {
   );
 
   return (
-    <PageContainer className="flex flex-col gap-6">
+    <PageContainer className="flex flex-col gap-5">
       <PageHeader
-        eyebrow="Tổng quan cơ hội đấu thầu"
         title="Chọn đúng gói, không bị loại vì thiếu điều kiện"
-        description="BidPilot AI đọc hồ sơ mời thầu, đối chiếu với hồ sơ năng lực và cho biết gói nào nên theo đuổi, vì sao, còn thiếu gì và xử lý thế nào – mọi kết luận đều kèm trích dẫn trang nguồn."
+        description="Đọc HSMT, đối chiếu hồ sơ năng lực và chấm điểm từng gói."
         actions={
           <>
             <Button
@@ -48,14 +46,9 @@ export function DashboardView() {
 
       <KpiCards stats={stats} />
 
-      <PortfolioCharts stats={stats} state={state} analyses={analyses} />
+      <PortfolioCharts stats={stats} analyses={analyses} />
 
       <OpportunityTable state={state} ranked={ranked} />
-
-      <DemoNote>
-        Dữ liệu demo: doanh nghiệp và 05 gói thầu là giả định. Phán quyết, Fit Score và đề xuất
-        được sinh từ mô hình mô phỏng trên dữ liệu này, không phải kết quả thẩm định pháp lý.
-      </DemoNote>
     </PageContainer>
   );
 }
